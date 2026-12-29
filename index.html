@@ -3,159 +3,585 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Street Comets</title>
+  <title>Street Comets — Privacy Policy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7fc;
-      --surface: #ffffff;
-      --ink: #111827;
-      --muted: #52607a;
-      --border: #e2e8f4;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --ok: #047857;
-      --ok-soft: #ecfdf5;
+      --sky-blue: #4AA8FF;
+      --sky-glow: #9AD2FF;
+      --sun-yellow: #FFC531;
+      --sun-light: #FFE68A;
+      --mint: #27D6C4;
+      --coral: #FF6B4A;
+      --ink-blue: #14235A;
+      --warm-white: #FFFDF6;
+      --text-body: rgba(255, 253, 246, 0.92);
+      --text-soft: rgba(226, 240, 255, 0.85);
+
+      --font-display: 'Dela Gothic One', system-ui, -apple-system, sans-serif;
+      --font-ui: 'M PLUS Rounded 1c', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--ink);
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      color: var(--warm-white);
+      line-height: 1.68;
+      overflow-x: hidden;
+      /* Matches the anime dusk / wet-sky atmosphere behind the in-game Paused & Menu glass UI */
       background:
-        radial-gradient(900px 420px at 15% -10%, #dbeafe 0%, transparent 65%),
-        radial-gradient(700px 360px at 90% 0%, #e0e7ff 0%, transparent 60%),
-        var(--bg);
-      line-height: 1.65;
+        radial-gradient(680px 420px at 12% 8%, rgba(255, 166, 201, 0.28), transparent 62%),
+        radial-gradient(620px 380px at 88% 12%, rgba(74, 168, 255, 0.42), transparent 60%),
+        radial-gradient(560px 360px at 50% 95%, rgba(39, 214, 196, 0.22), transparent 65%),
+        linear-gradient(
+          165deg,
+          #162A6B 0%,
+          #24468E 32%,
+          #2F5DA8 58%,
+          #263B7A 82%,
+          #14235A 100%
+        );
+      background-attachment: fixed;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 28px 24px;
-      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
+
+    /* Subtle atmospheric anime sky glow & clouds */
+    .sky-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
+    .cloud-glow {
+      position: absolute;
       border-radius: 999px;
-      margin-bottom: 10px;
+      background: radial-gradient(circle at 40% 40%, rgba(255, 253, 246, 0.22), rgba(154, 210, 255, 0.06) 65%, transparent 100%);
     }
-    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
-    .meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .cloud-glow.c1 { width: 540px; height: 220px; top: -40px; left: -120px; }
+    .cloud-glow.c2 { width: 620px; height: 260px; top: 120px; right: -160px; }
+    .cloud-glow.c3 { width: 480px; height: 190px; bottom: -40px; left: 20%; }
+
+    /* Heavy anime-outlined headings (same as Paused / Ride HUD) */
+    .text-stroke {
+      color: var(--warm-white);
+      -webkit-text-stroke: 2.4px var(--ink-blue);
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 var(--ink-blue), 0 6px 16px rgba(10, 18, 52, 0.45);
+    }
+
+    .text-stroke-sm {
+      color: var(--warm-white);
+      -webkit-text-stroke: 1.6px var(--ink-blue);
+      paint-order: stroke fill;
+      text-shadow: 0 2px 0 var(--ink-blue), 0 4px 10px rgba(10, 18, 52, 0.35);
+    }
+
+    /*
+     * EXACT GAME GLASS BOX
+     * Matches the Paused modal & menu panels:
+     * clear translucent glass, bright outer rim, inner light ring, diagonal specular sheen
+     */
+    .glass-box {
+      position: relative;
+      border-radius: 28px;
+      background: linear-gradient(
+        148deg,
+        rgba(255, 253, 246, 0.20) 0%,
+        rgba(120, 185, 255, 0.11) 38%,
+        rgba(20, 35, 90, 0.42) 100%
+      );
+      border: 2.2px solid rgba(255, 253, 246, 0.86);
+      box-shadow:
+        inset 0 2px 10px rgba(255, 255, 255, 0.55),
+        inset 0 -8px 18px rgba(20, 35, 90, 0.36),
+        0 0 0 1px rgba(74, 168, 255, 0.25),
+        0 16px 36px rgba(10, 18, 52, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    /* Inner secondary glass rim (just like the Paused screen frame) */
+    .glass-box::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 253, 246, 0.26);
+      pointer-events: none;
+    }
+
+    /* Top-left diagonal water-drop glass reflection */
+    .glass-box::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: -10px;
+      width: 52%;
+      height: 76px;
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(255, 255, 255, 0.08) 45%,
+        rgba(255, 255, 255, 0) 72%
+      );
+      transform: rotate(-4deg);
+      pointer-events: none;
+    }
+
+    /* Corner 4-point white sparkles matching the Paused panel */
+    .sparkle-tl,
+    .sparkle-tr,
+    .sparkle-br {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+    }
+    .sparkle-tl { top: 15px; left: 16px; width: 16px; height: 16px; }
+    .sparkle-tr { top: 16px; right: 18px; width: 13px; height: 13px; }
+    .sparkle-br { bottom: 14px; right: 16px; width: 11px; height: 11px; opacity: 0.85; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 30px 18px 64px;
+    }
+
+    /* --- TOP BRAND BAR --- */
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .comet-orb {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 234, 150, 0.72), rgba(74, 168, 255, 0.32));
+      border: 2.2px solid rgba(255, 253, 246, 0.92);
+      box-shadow:
+        inset 0 3px 9px rgba(255, 255, 255, 0.75),
+        0 0 18px rgba(74, 168, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .comet-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4.2vw, 1.85rem);
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      transform: skewX(-6deg);
+    }
+
+    /* Matches top-right "Steer: thumbs" pill */
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--warm-white);
+      background: linear-gradient(145deg, rgba(255, 253, 246, 0.22), rgba(20, 35, 90, 0.36));
+      border: 2px solid rgba(255, 253, 246, 0.85);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.45), 0 6px 16px rgba(10, 18, 52, 0.3);
+    }
+    .top-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+    }
+
+    /* --- HERO GLASS BOX --- */
+    .hero {
+      padding: 30px 30px 28px;
+    }
+
+    /* Sun-yellow primary banner pill (matches "Keep riding" / "Ride") */
+    .eyebrow-sun {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-blue);
+      background: linear-gradient(180deg, #FFE484 0%, var(--sun-yellow) 100%);
+      border: 2px solid #FFF8DC;
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.85),
+        0 6px 16px rgba(255, 197, 49, 0.42);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 5vw, 2.45rem);
+      line-height: 1.18;
+      margin: 0 0 12px;
+    }
+
+    .meta {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .meta strong {
+      color: var(--warm-white);
+    }
+
     .meta code {
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.86rem;
+      background: rgba(20, 35, 90, 0.55);
+      border: 1.5px solid rgba(154, 210, 255, 0.55);
+      color: #CBEBFF;
+      padding: 2px 8px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
+
+    /* Status glass pills (matching sky-blue & mint glass buttons) */
     .pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 9px;
       margin-top: 18px;
     }
+
     .pill {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ok);
-      background: var(--ok-soft);
-      border: 1px solid #a7f3d0;
-      padding: 5px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--warm-white);
+      background: linear-gradient(145deg, rgba(39, 214, 196, 0.34), rgba(20, 35, 90, 0.34));
+      border: 1.8px solid rgba(159, 245, 236, 0.85);
+      padding: 5px 14px;
       border-radius: 999px;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(10, 18, 52, 0.25);
     }
+    .pill::before {
+      content: '✦';
+      color: var(--sun-light);
+      font-size: 0.78rem;
+    }
+
+    /* Inner highlighted summary strip */
     .summary {
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      font-size: 0.97rem;
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(20, 35, 90, 0.52), rgba(74, 168, 255, 0.18));
+      border: 1.8px solid rgba(154, 210, 255, 0.55);
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.18);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--warm-white);
     }
+    .summary strong {
+      color: var(--sun-light);
+    }
+
+    /* --- POLICY SECTION GLASS BOXES --- */
     .grid {
       display: grid;
-      gap: 14px;
+      gap: 16px;
       margin-top: 20px;
     }
+
     .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 24px;
-      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.03);
+      padding: 22px 26px;
     }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Circular glass badge for section numbers */
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: var(--ink-blue);
+      background: radial-gradient(circle at 30% 25%, #FFF0B3, var(--sun-yellow));
+      border: 2px solid var(--warm-white);
+      box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.85),
+        0 0 12px rgba(255, 197, 49, 0.45);
+    }
+
     .section h2 {
-      font-size: 1.08rem;
-      margin: 0 0 8px;
-      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      margin: 0;
+      letter-spacing: 0.01em;
     }
-    .section p { margin: 0; color: #334155; }
-    a { color: var(--accent); text-decoration: none; font-weight: 500; }
-    a:hover { text-decoration: underline; }
+
+    .section p {
+      margin: 0;
+      color: var(--text-body);
+      font-weight: 500;
+      font-size: 0.96rem;
+    }
+
+    .section p + p {
+      margin-top: 10px;
+    }
+
+    .section strong {
+      color: var(--warm-white);
+      font-weight: 800;
+    }
+
+    .section code {
+      background: rgba(20, 35, 90, 0.56);
+      border: 1.4px solid rgba(154, 210, 255, 0.5);
+      color: #CBEBFF;
+      padding: 1px 7px;
+      border-radius: 8px;
+      font-size: 0.88em;
+      font-weight: 700;
+    }
+
+    /* Credits box tinted with sky-blue / mint glass glow */
+    .credits-box {
+      background: linear-gradient(
+        148deg,
+        rgba(74, 168, 255, 0.24) 0%,
+        rgba(39, 214, 196, 0.14) 46%,
+        rgba(20, 35, 90, 0.48) 100%
+      );
+      border-color: rgba(186, 230, 255, 0.92);
+    }
+
+    .credits-box .sec-num {
+      background: radial-gradient(circle at 30% 25%, #B8FAF3, var(--mint));
+      box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.85),
+        0 0 12px rgba(39, 214, 196, 0.5);
+    }
+
+    /* Contact email styled like a sleek sky-blue glass pill link */
+    a.email-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      margin-left: 2px;
+      border-radius: 999px;
+      color: var(--ink-blue);
+      font-weight: 800;
+      text-decoration: none;
+      background: linear-gradient(180deg, #FFE484 0%, var(--sun-yellow) 100%);
+      border: 1.8px solid #FFF8DC;
+      box-shadow: 0 4px 12px rgba(255, 197, 49, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    a.email-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(255, 197, 49, 0.55);
+    }
+
+    /* Footer matching the "Credits" glass pill at the bottom of the Paused screen */
     footer {
-      margin-top: 28px;
+      margin-top: 30px;
       text-align: center;
-      font-size: 0.88rem;
-      color: var(--muted);
+    }
+
+    .footer-pill {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--warm-white);
+      background: linear-gradient(145deg, rgba(255, 253, 246, 0.22), rgba(20, 35, 90, 0.42));
+      border: 2px solid rgba(255, 253, 246, 0.82);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(10, 18, 52, 0.32);
+    }
+
+    @media (max-width: 600px) {
+      .hero, .section { padding: 22px 18px; }
+      .glass-box { border-radius: 22px; }
+      .glass-box::after { border-radius: 17px; }
     }
   </style>
 </head>
 <body>
+  <div class="sky-bg" aria-hidden="true">
+    <div class="cloud-glow c1"></div>
+    <div class="cloud-glow c2"></div>
+    <div class="cloud-glow c3"></div>
+  </div>
+
   <main class="wrap">
-    <header class="hero">
-      <span class="eyebrow">Street Comets · Privacy Policy</span>
-      <h1>Your ride stays on your device.</h1>
-      <p class="meta">Developer: <strong>Syed² Solutions</strong> &middot; Effective: December 29, 2026 &middot; Package: <code>com.syedsolutions.streetcomets</code></p>
+    <!-- Top Brand Header -->
+    <div class="brand-bar">
+      <div class="logo-lockup">
+        <div class="comet-orb">
+          <img src="icon-512x512.png" alt="Street Comets icon">
+        </div>
+        <div class="brand-title text-stroke">STREET COMETS</div>
+      </div>
+      <div class="top-pill">
+        <span class="dot"></span>
+        <span>100% Offline &middot; Android v1.0</span>
+      </div>
+    </div>
+
+    <!-- Hero Glass Panel -->
+    <header class="glass-box hero">
+      <svg class="sparkle-tl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+      <svg class="sparkle-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+
+      <span class="eyebrow-sun">✦ Privacy Policy</span>
+      <h1 class="text-stroke">Your ride stays on your device.</h1>
+      <p class="meta">Developer: <strong>Syed² Solutions</strong> &middot; Effective: December 29, 2026 &middot; Package: <code>com.syedsolutions.streetcomets</code> &middot; Version 1.0</p>
+
       <div class="pills">
         <span class="pill">100% Offline</span>
         <span class="pill">Zero Data Collected</span>
         <span class="pill">No Ads or Trackers</span>
         <span class="pill">No Permissions</span>
       </div>
+
       <div class="summary">
-        <strong>In short:</strong> Street Comets runs completely offline. It collects no personal information, shows no ads, uses no analytics or tracking SDKs, and requests no Android permissions.
+        <strong>Short version:</strong> Street Comets runs offline. It collects <strong>no personal data</strong>, contains <strong>no ads</strong>, uses <strong>no analytics or tracking</strong>, and requests <strong>no Android permissions</strong>.
       </div>
     </header>
 
+    <!-- Policy Sections -->
     <div class="grid">
-      <section class="section">
-        <h2>1. Information We Collect</h2>
-        <p>We do not collect, transmit, store on external servers, or share any personal or device information. The app does not request internet access, location, camera, microphone, contacts, or external storage permissions.</p>
+      <section class="glass-box section">
+        <svg class="sparkle-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+        <div class="section-head">
+          <span class="sec-num">1</span>
+          <h2 class="text-stroke-sm">Information We Collect</h2>
+        </div>
+        <p>We do not collect, transmit, store on external servers, or share any personal or device information. The app asks for no Android permissions: no internet access, location, camera, microphone, contacts, or storage permission.</p>
       </section>
 
-      <section class="section">
-        <h2>2. Local On-Device Storage</h2>
-        <p>Game preferences and progress—such as your selected skater, road, control style, sound setting, outfit, and personal best times or scores—are stored solely in your device's local app storage. You can remove this data anytime by clearing app storage in Android Settings or uninstalling the app.</p>
+      <section class="glass-box section">
+        <svg class="sparkle-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+        <div class="section-head">
+          <span class="sec-num">2</span>
+          <h2 class="text-stroke-sm">Local On-Device Storage</h2>
+        </div>
+        <p>The game stores the following only inside its own local storage on your device: the chosen skater, outfit and board, road, riding mode, steering way (arrows or tilt), sound on or off, picture-quality setting, whether you have seen the first-ride help, whether the performance numbers are shown, and your best times and scores. Android backup is turned off for this app. You can delete all of it by clearing the app's storage in Android settings or by uninstalling the app.</p>
       </section>
 
-      <section class="section">
-        <h2>3. Third-Party Services &amp; Ads</h2>
+      <section class="glass-box section">
+        <svg class="sparkle-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+        <div class="section-head">
+          <span class="sec-num">3</span>
+          <h2 class="text-stroke-sm">Motion Sensors and Clipboard</h2>
+        </div>
+        <p><strong>Tilt steering:</strong> if you choose it, the game reads the device's motion sensors to steer. The readings are used on the device while you ride and are not stored or sent.</p>
+        <p><strong>Copy all the data:</strong> this button in the pause menu puts performance numbers on your device's clipboard, only when you press it. They include the device and browser identification, graphics chip, screen size, picture timings, chosen road and mode, and error messages. The app does not send them anywhere. They leave your device only if you paste and send them yourself.</p>
+      </section>
+
+      <section class="glass-box section">
+        <svg class="sparkle-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+        <div class="section-head">
+          <span class="sec-num">4</span>
+          <h2 class="text-stroke-sm">Third-Party Services &amp; Ads</h2>
+        </div>
         <p>Street Comets contains no third-party advertising SDKs, analytics SDKs, crash-reporting SDKs, or in-app purchases.</p>
       </section>
 
-      <section class="section">
-        <h2>4. Children's Privacy</h2>
+      <section class="glass-box section">
+        <svg class="sparkle-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+        <div class="section-head">
+          <span class="sec-num">5</span>
+          <h2 class="text-stroke-sm">Children's Privacy</h2>
+        </div>
         <p>Because the app does not collect any personal information from anyone, it does not knowingly collect personal information from children.</p>
       </section>
 
-      <section class="section">
-        <h2>5. Changes to This Policy</h2>
-        <p>If future updates introduce online features or change how data is handled, we will update this policy before release and reflect those changes in Google Play's Data safety section.</p>
+      <section class="glass-box section">
+        <svg class="sparkle-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+        <div class="section-head">
+          <span class="sec-num">6</span>
+          <h2 class="text-stroke-sm">Changes to This Policy</h2>
+        </div>
+        <p>This version has no online play. If we ever add online features (such as optional multiplayer) or change how data is handled, we will update this policy before releasing that update and reflect the change in Google Play's Data safety section.</p>
       </section>
 
-      <section class="section">
-        <h2>6. Contact</h2>
-        <p>Questions about this privacy policy? Email <a href="mailto:syedsolutionsdev@gmail.com">syedsolutionsdev@gmail.com</a>.</p>
+      <section class="glass-box section credits-box">
+        <svg class="sparkle-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+        <svg class="sparkle-br" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+        <div class="section-head">
+          <span class="sec-num">7</span>
+          <h2 class="text-stroke-sm">Credits</h2>
+        </div>
+        <p><strong>Street Comets</strong> is based on <em>Sora Drift</em> by <strong>Somnath Mahanta</strong> (<code>@SomnathMhnta</code>).</p>
+        <p>3D rendering by <strong>three.js</strong> (MIT). Loading effects: <strong>Sakuga VFX</strong> by Justin Finkelman (MIT). Additional CC0 assets from MakeHuman, VRoid Studio sample avatars, Mint (<code>mint.gg</code>), Poly Haven, and <code>freesound.org</code>. Fonts: Dela Gothic One &amp; M PLUS Rounded 1c (SIL OFL).</p>
+      </section>
+
+      <section class="glass-box section">
+        <svg class="sparkle-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#FFFDF6"/></svg>
+        <div class="section-head">
+          <span class="sec-num">8</span>
+          <h2 class="text-stroke-sm">Contact</h2>
+        </div>
+        <p>For questions about this privacy policy, email <a class="email-pill" href="mailto:syedsolutionsdev@gmail.com">syedsolutionsdev@gmail.com</a></p>
       </section>
     </div>
 
-    <footer>&copy; 2026 Syed² Solutions. All rights reserved.</footer>
+    <footer>
+      <span class="footer-pill">&copy; 2026 Syed² Solutions. All rights reserved.</span>
+    </footer>
   </main>
 </body>
 </html>
